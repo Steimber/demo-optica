@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Óptica Nissi S&amp;S | Salud Visual, Lentes de Precisión y Armazones en Machala</title>
+    <meta name="description" content="Óptica Nissi S&S en Machala, El Oro, Ecuador. Examen visual computarizado, lentes Blue-Cut, armazones de moda y titanio, progresivos, lentes de contacto y solares con medida en Av. Rocafuerte entre Tarqui y Colón.">
+
+    <!-- Google Fonts: Outfit (Display moderno y redondeado) & Plus Jakarta Sans (Lectura clínica y UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0B2244',
+                        cobalt: '#1565C0',
+                        cobaltDark: '#0A244D',
+                        skyIris: '#56B7E8',
+                        mintIris: '#BCEAD9',
+                        mintDeep: '#2A9D8F',
+                        goldNissi: '#F5BA1E',
+                        goldDark: '#D99B07',
+                        iceBg: '#F4F8FC',
+                        whatsapp: '#25D366',
+                        whatsappDark: '#128C7E',
+                    },
+                    fontFamily: {
+                        display: ['"Outfit"', 'system-ui', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =========================================================
+           ESTILOS BASE Y TEXTURAS ÓPTICAS - ÓPTICA NISSI S&S
+           ========================================================= */
+        :root {
+            --bg-ice: #F4F8FC;
+            --text-navy: #0B2244;
+            --cobalt: #1565C0;
+            --sky-iris: #56B7E8;
+            --mint-iris: #BCEAD9;
+            --gold-nissi: #F5BA1E;
+        }
+
+        body {
+            background-color: var(--bg-ice);
+            color: var(--text-navy);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Retícula sutil inspirada en lentes y precisión clínica */
+        .optical-grid {
+            background-image:
+                linear-gradient(to right, rgba(21, 101, 192, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(21, 101, 192, 0.05) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+
+        /* Glassmorphism para barra de navegación */
+        .glass-nav {
+            background: linear-gradient(180deg, rgba(7, 21, 37, 0.72) 0%, rgba(7, 21, 37, 0) 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            transition: background-color 0.35s ease, backdrop-filter 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .glass-nav.nav-scrolled {
+            background: rgba(7, 21, 37, 0.9);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(86, 183, 232, 0.22);
+            box-shadow: 0 10px 30px rgba(4, 13, 25, 0.35);
+        }
+
+        /* =========================================================
+           1. INTRO ANIMADA CON LOGO SVG OFICIAL DE ÓPTICA NISSI S&S
+           ========================================================= */
+        #intro-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background:
+                radial-gradient(circle at 48% 45%, rgba(86, 183, 232, 0.25) 0%, rgba(21, 101, 192, 0.45) 36%, transparent 72%),
+                linear-gradient(145deg, #0A244D 0%, #0E3A78 48%, #1565C0 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.95s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.7s ease;
+            will-change: transform, opacity;
+        }
+
+        #intro-overlay.intro-hidden {
+            transform: translateY(-100%);
+            opacity: 0.96;
+            pointer-events: none;
+        }
+
+        /* Paso 1: Trazado y relleno del párpado/contorno marino (#1E3346) */
+        .eyelid-stroke {
+            stroke-dasharray: 420;
+            stroke-dashoffset: 420;
+            animation: drawPath 0.85s cubic-bezier(0.4, 0, 0.2, 1) forwards 0.12s;
+        }
+
+        .eyelid-fill {
+            opacity: 0;
+            animation: fadeIn 0.55s ease-out forwards 0.65s;
+        }
+
+        /* Paso 2: Esclerótica blanca e iris bicolor con rotación sutil de enfoque */
+        .sclera-pop {
+            opacity: 0;
+            transform-origin: 96px 78px;
+            transform: scale(0.72);
+            animation: popIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.48s;
+        }
+
+        .iris-focus {
+            opacity: 0;
+            transform-origin: 96px 78px;
+            transform: scale(0.68) rotate(-28deg);
+            animation: irisFocusAnim 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.62s;
+        }
+
+        .iris-ray {
+            stroke-dasharray: 24;
+            stroke-dashoffset: 24;
+            animation: drawPath 0.55s ease-out forwards 0.95s;
+        }
+
+        /* Paso 3: Pupila enfocando y destello blanco a las 2 en punto */
+        .pupil-focus {
+            opacity: 0;
+            transform-origin: 96px 78px;
+            transform: scale(0.4);
+            animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards 1.05s;
+        }
+
+        .pupil-glint {
+            opacity: 0;
+            transform-origin: 105px 69px;
+            transform: scale(0);
+            animation: glintPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards 1.28s;
+        }
+
+        /* Paso 4: Entrada elegante de "ÓPTICA" y "NISSI S&S" + barrido de luz */
+        .word-optica {
+            opacity: 0;
+            transform: translateY(12px);
+            animation: slideUpFade 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards 1.22s;
+        }
+
+        .word-nissi {
+            opacity: 0;
+            transform: translateY(14px);
+            animation: slideUpFade 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards 1.42s;
+        }
+
+        .logo-gleam {
+            opacity: 0;
+            transform: translateX(-160px) skewX(-24deg);
+            animation: gleamSweep 1.05s ease-in-out forwards 1.55s;
+        }
+
+        .intro-sub-reveal {
+            opacity: 0;
+            transform: translateY(10px);
+            animation: slideUpFade 0.7s ease-out forwards 1.72s;
+        }
+
+        @keyframes drawPath {
+            to { stroke-dashoffset: 0; }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        @keyframes popIn {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes irisFocusAnim {
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        @keyframes glintPop {
+            0% { opacity: 0; transform: scale(0); }
+            70% { opacity: 1; transform: scale(1.25); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes slideUpFade {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes gleamSweep {
+            0% { opacity: 0; transform: translateX(-160px) skewX(-24deg); }
+            45% { opacity: 0.75; }
+            100% { opacity: 0; transform: translateX(460px) skewX(-24deg); }
+        }
+
+        /* Reinicio limpio de animaciones al pulsar "Ver intro" */
+        .intro-reset .eyelid-stroke,
+        .intro-reset .eyelid-fill,
+        .intro-reset .sclera-pop,
+        .intro-reset .iris-focus,
+        .intro-reset .iris-ray,
+        .intro-reset .pupil-focus,
+        .intro-reset .pupil-glint,
+        .intro-reset .word-optica,
+        .intro-reset .word-nissi,
+        .intro-reset .logo-gleam,
+        .intro-reset .intro-sub-reveal {
+            animation: none !important;
+        }
+
+        /* =========================================================
+           ANIMACIONES AL HACER SCROLL
+           ========================================================= */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================================
+           SIMULADOR ÓPTICO INTERACTIVO (HERO)
+           ========================================================= */
+        .optical-range {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(188, 234, 217, 0.25);
+            outline: none;
+        }
+
+        .optical-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #F5BA1E;
+            border: 3px solid #0B2244;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+            transition: transform 0.15s ease;
+        }
+
+        .optical-range::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+
+        /* Filtros de catálogo */
+        .filter-btn.active {
+            background-color: #1565C0;
+            color: #FFFFFF;
+            border-color: #1565C0;
+        }
+
+        /* =========================================================
+           BOTÓN FLOTANTE DE WHATSAPP CON PULSO
+           ========================================================= */
+        @keyframes waPulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.52); }
+            70% { box-shadow: 0 0 0 18px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        .wa-pulse-btn {
+            animation: waPulse 2.4s infinite;
+        }
+
+        @keyframes floatBubble {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .wa-bubble-float {
+            animation: floatBubble 3.2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-skyIris/30 selection:text-navy">
+
+    <!-- =========================================================
+         1. INTRO ANIMADA CON LOGO SVG OFICIAL DE ÓPTICA NISSI S&S
+         ========================================================= -->
+    <div id="intro-overlay" role="dialog" aria-label="Bienvenida a Óptica Nissi S&S">
+        <!-- Botón Saltar Intro -->
+        <button id="skip-intro-btn" type="button"
+                class="absolute top-6 right-6 px-4 py-2 rounded-full border border-white/25 bg-white/10 text-xs font-semibold tracking-widest uppercase text-white/90 hover:text-white hover:border-goldNissi hover:bg-white/15 transition-colors">
+            Saltar intro →
+        </button>
+
+        <div class="relative flex flex-col items-center justify-center px-5 text-center max-w-2xl w-full">
+            <!-- LOGOTIPO OFICIAL DE ÓPTICA NISSI S&S RECREADO EN SVG VECTORIAL -->
+            <svg id="intro-nissi-svg" class="w-full max-w-[440px] sm:max-w-[540px] h-auto drop-shadow-[0_16px_38px_rgba(7,22,48,0.45)]" viewBox="0 0 460 156" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logotipo oficial Óptica Nissi S&S">
+                <defs>
+                    <!-- Clip circular del iris -->
+                    <clipPath id="introIrisClip">
+                        <circle cx="96" cy="78" r="37"/>
+                    </clipPath>
+                    <!-- Barrido de brillo especular -->
+                    <linearGradient id="introGleamGrad" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+                        <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.65"/>
+                        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+                    </linearGradient>
+                    <clipPath id="introLogoBounds">
+                        <rect x="0" y="0" width="460" height="156" rx="16"/>
+                    </clipPath>
+                </defs>
+
+                <!-- ÍCONO DEL OJO A LA IZQUIERDA -->
+                <g>
+                    <!-- Párpado superior e izquierdo estilizado en azul marino oscuro (#1E3346) -->
+                    <path class="eyelid-fill"
+                          d="M12 46 C42 28, 86 24, 124 31 L120 37 C86 33, 52 38, 43 59 C36 77, 46 112, 74 134 L68 139 C38 118, 25 87, 29 66 C23 58, 16 54, 12 52 Z"
+                          fill="#1E3346"/>
+                    <path class="eyelid-stroke"
+                          d="M12 46 C42 28, 86 24, 124 31 L120 37 C86 33, 52 38, 43 59 C36 77, 46 112, 74 134 L68 139 C38 118, 25 87, 29 66 C23 58, 16 54, 12 52 Z"
+                          stroke="#56B7E8" stroke-opacity="0.7" stroke-width="1.4" stroke-linejoin="round" fill="none"/>
+
+                    <!-- Esclerótica blanca circular (#FFFFFF) con borde fino oscuro -->
+                    <circle class="sclera-pop" cx="96" cy="78" r="44" fill="#FFFFFF" stroke="#132232" stroke-width="2.2"/>
+
+                    <!-- Iris circular dividido en diagonal (~30°): Azul cielo (#56B7E8) + Menta suave (#BCEAD9) -->
+                    <g class="iris-focus" clip-path="url(#introIrisClip)">
+                        <!-- Mitad izquierda / superior-izquierda: Azul cielo brillante -->
+                        <polygon points="50,30 118,30 74,126 50,126" fill="#56B7E8"/>
+                        <!-- Mitad derecha / inferior-derecha: Verde menta / aqua suave -->
+                        <polygon points="118,30 145,30 145,126 74,126" fill="#BCEAD9"/>
+
+                        <!-- Líneas radiales en la mitad azul cielo (#1B79A8) -->
+                        <g stroke="#1B79A8" stroke-width="2.1" stroke-linecap="round">
+                            <line class="iris-ray" x1="96" y1="78" x2="106" y2="43"/>
+                            <line class="iris-ray" x1="96" y1="78" x2="90" y2="42"/>
+                            <line class="iris-ray" x1="96" y1="78" x2="73" y2="49"/>
+                            <line class="iris-ray" x1="96" y1="78" x2="62" y2="63"/>
+                            <line class="iris-ray" x1="96" y1="78" x2="60" y2="81"/>
+                            <line class="iris-ray" x1="96" y1="78" x2="66" y2="99"/>
+                        </g>
+
+                        <!-- Líneas radiales en la mitad menta (#5CA694) -->
+                        <g stroke="#5CA694" stroke-width="2.1" stroke-linecap="round">
+                            <line class="iris-ray" x1="96" y1="78" x2="122" y2="52"/>
+                            <line class="iris-ray" x1="96" y1="78" x2="132" y2="69"/>
+                            <line class="iris-ray" x1="96" y1="78" x2="130" y2="89"/>
+                            <line class="iris-ray" x1="96" y1="78" x2="119" y2="105"/>
+                            <line class="iris-ray" x1="96" y1="78" x2="103" y2="113"/>
+                            <line class="iris-ray" x1="96" y1="78" x2="86" y2="112"/>
+                        </g>
+                    </g>
+
+                    <!-- Contorno sutil del iris -->
+                    <circle class="sclera-pop" cx="96" cy="78" r="37" stroke="#1E3346" stroke-opacity="0.35" stroke-width="1.2" fill="none"/>
+
+                    <!-- Pupila central oscura (#1B242C) -->
+                    <circle class="pupil-focus" cx="96" cy="78" r="19" fill="#1B242C" stroke="#0F1720" stroke-width="1.4"/>
+
+                    <!-- Punto blanco circular de brillo especular a las 2 en punto -->
+                    <circle class="pupil-glint" cx="105" cy="69" r="5.2" fill="#FFFFFF"/>
+                </g>
+
+                <!-- TIPOGRAFÍA A LA DERECHA EN DOS LÍNEAS -->
+                <g>
+                    <!-- Línea superior: "ÓPTICA" en blanco (#FFFFFF) con contorno oscuro (#132232) -->
+                    <text class="word-optica" x="158" y="72"
+                          font-family="'Outfit', sans-serif" font-weight="800" font-size="38" letter-spacing="2.2"
+                          fill="#FFFFFF" stroke="#132232" stroke-width="4.5" paint-order="stroke fill" stroke-linejoin="round">
+                        ÓPTICA
+                    </text>
+
+                    <!-- Línea inferior: "NISSI S&S" en amarillo dorado vibrante (#F5BA1E) con contorno oscuro (#132232) -->
+                    <text class="word-nissi" x="156" y="122"
+                          font-family="'Outfit', sans-serif" font-weight="900" font-size="48" letter-spacing="1.2"
+                          fill="#F5BA1E" stroke="#132232" stroke-width="5.5" paint-order="stroke fill" stroke-linejoin="round">
+                        NISSI S&amp;S
+                    </text>
+                </g>
+
+                <!-- Barrido sutil de luz sobre el logotipo -->
+                <g clip-path="url(#introLogoBounds)">
+                    <rect class="logo-gleam" x="0" y="0" width="70" height="156" fill="url(#introGleamGrad)"/>
+                </g>
+            </svg>
+
+            <p class="intro-sub-reveal mt-3 text-[11px] sm:text-xs font-semibold tracking-[0.3em] uppercase text-mintIris">
+                Salud Visual &amp; Estilo · Machala, El Oro
+            </p>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         2. BARRA DE NAVEGACIÓN FIJA CON LOGO OFICIAL EN SVG
+         ========================================================= -->
+    <header id="main-navbar" class="fixed top-0 inset-x-0 z-40 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <!-- Logo oficial Óptica Nissi S&S compacto en SVG -->
+            <a href="#inicio" class="flex items-center group" aria-label="Óptica Nissi S&S Inicio">
+                <svg class="h-12 sm:h-13 w-auto transition-transform duration-300 group-hover:scale-[1.03]" viewBox="0 0 445 148" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <clipPath id="navIrisClip">
+                            <circle cx="94" cy="74" r="36"/>
+                        </clipPath>
+                    </defs>
+                    <!-- Párpado marino oscuro -->
+                    <path d="M12 43 C42 25, 84 21, 121 28 L117 34 C84 30, 51 35, 42 56 C35 73, 45 107, 72 128 L66 133 C37 113, 24 83, 28 63 C22 55, 16 51, 12 49 Z" fill="#1E3346"/>
+                    <!-- Esclerótica -->
+                    <circle cx="94" cy="74" r="43" fill="#FFFFFF" stroke="#132232" stroke-width="2.2"/>
+                    <!-- Iris bicolor -->
+                    <g clip-path="url(#navIrisClip)">
+                        <polygon points="48,26 116,26 72,122 48,122" fill="#56B7E8"/>
+                        <polygon points="116,26 142,26 142,122 72,122" fill="#BCEAD9"/>
+                        <g stroke="#1B79A8" stroke-width="2.2" stroke-linecap="round">
+                            <line x1="94" y1="74" x2="104" y2="40"/>
+                            <line x1="94" y1="74" x2="88" y2="39"/>
+                            <line x1="94" y1="74" x2="71" y2="46"/>
+                            <line x1="94" y1="74" x2="61" y2="60"/>
+                            <line x1="94" y1="74" x2="59" y2="77"/>
+                            <line x1="94" y1="74" x2="65" y2="95"/>
+                        </g>
+                        <g stroke="#5CA694" stroke-width="2.2" stroke-linecap="round">
+                            <line x1="94" y1="74" x2="119" y2="49"/>
+                            <line x1="94" y1="74" x2="129" y2="65"/>
+                            <line x1="94" y1="74" x2="127" y2="85"/>
+                            <line x1="94" y1="74" x2="116" y2="100"/>
+                            <line x1="94" y1="74" x2="101" y2="108"/>
+                            <line x1="94" y1="74" x2="84" y2="107"/>
+                        </g>
+                    </g>
+                    <!-- Pupila y destello -->
+                    <circle cx="94" cy="74" r="18.5" fill="#1B242C"/>
+                    <circle cx="102.5" cy="65.5" r="5" fill="#FFFFFF"/>
+                    <!-- Tipografía oficial -->
+                    <text x="154" y="68" font-family="'Outfit', sans-serif" font-weight="800" font-size="37" letter-spacing="2" fill="#FFFFFF" stroke="#132232" stroke-width="5" paint-order="stroke fill" stroke-linejoin="round">ÓPTICA</text>
+                    <text x="152" y="117" font-family="'Outfit', sans-serif" font-weight="900" font-size="47" letter-spacing="1.2" fill="#F5BA1E" stroke="#132232" stroke-width="5.5" paint-order="stroke fill" stroke-linejoin="round">NISSI S&amp;S</text>
+                </svg>
+            </a>
+
+            <!-- Enlaces escritorio -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-white/90">
+                <a href="#inicio" class="hover:text-goldNissi transition-colors">Inicio</a>
+                <a href="#simulador" class="hover:text-goldNissi transition-colors">Simulador HD</a>
+                <a href="#servicios" class="hover:text-goldNissi transition-colors">Servicios</a>
+                <a href="#agendar" class="hover:text-goldNissi transition-colors">Agendar</a>
+                <a href="#ubicacion" class="hover:text-goldNissi transition-colors">Ubicación</a>
+            </nav>
+
+            <!-- Acciones derecha -->
+            <div class="flex items-center gap-2.5">
+                <button id="replay-intro-nav" type="button"
+                        class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-white/25 bg-white/10 text-xs font-semibold text-white hover:bg-goldNissi hover:text-navy hover:border-goldNissi transition-colors">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    Ver intro
+                </button>
+                <a href="https://wa.me/593939327169?text=Hola%20%C3%93ptica%20Nissi%20S%26S%2C%20deseo%20informaci%C3%B3n%20y%20agendar%20una%20cita%20en%20Machala."
+                   target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-goldNissi text-navy text-xs sm:text-sm font-extrabold hover:bg-yellow-400 shadow-lg shadow-black/25 transition-all">
+                    <svg class="w-4 h-4 text-navy" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.828 14.078c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.109-1.344-5.141-4.5-5.297-4.703-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.313.625-.391.828-.391.203 0 .406.016.594.016.188 0 .438-.078.688.531.25.609.859 2.109.938 2.266.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.531-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.078.188-.203.797-.922 1.016-1.234.219-.313.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z"/>
+                    </svg>
+                    <span>WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- =========================================================
+             3. HERO COMPLETO A PANTALLA COMPLETA (FULL-BLEED) CON FOTO REAL
+             ========================================================= -->
+        <section id="inicio" class="relative min-h-[100svh] flex flex-col justify-between pt-28 pb-8 sm:pt-32 sm:pb-10 overflow-hidden bg-gradient-to-br from-[#071525] via-[#0B2244] to-[#0F4C97]">
+            <!-- Fotografía real de Óptica Nissi S&S en Machala -->
+            <div class="absolute inset-0 overflow-hidden">
+                <img src="https://scontent.fmec2-1.fna.fbcdn.net/v/t39.30808-6/473038040_122122099232674768_3778858904724961453_n.jpg?stp=dst-jpg_tt6&cstp=mx945x757&ctp=s945x757&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=YobbSlOGBoQQ7kNvwFu2x8i&_nc_oc=AdrgfpAcVJt2T35z9tF7M8_D3athOD4RKhImSaaAHq6o9wb-iesZLfIgaW-BpdmThWQ&_nc_zt=23&_nc_ht=scontent.fmec2-1.fna&_nc_gid=TMeFmyhTCDgAAJeU-lpjDA&_nc_ss=7b3a8&oh=00_AQXyT35jbwHc29BPtyDQ-hcx5X_1-ijwjBkV8vs3wjk5rA&oe=6B1E3F59"
+                     alt="Interior de Óptica Nissi S&S en Machala con vitrinas de armazones y atención personalizada"
+                     referrerpolicy="no-referrer"
+                     onerror="this.onerror=null; this.style.display='none';"
+                     class="w-full h-full object-cover object-center select-none">
+
+                <!-- Overlay degradado cinematográfico: más denso a la izquierda e inferior, translúcido al centro-derecha -->
+                <div class="absolute inset-0"
+                     style="background:
+                        linear-gradient(95deg, rgba(7, 21, 37, 0.90) 0%, rgba(15, 76, 151, 0.68) 42%, rgba(7, 21, 37, 0.28) 76%, rgba(7, 21, 37, 0.22) 100%),
+                        linear-gradient(0deg, rgba(7, 21, 37, 0.88) 0%, rgba(7, 21, 37, 0.25) 36%, rgba(7, 21, 37, 0.35) 100%);">
+                </div>
+            </div>
+
+            <!-- Contenido principal sobre el Hero -->
+            <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 my-auto py-8">
+                <div class="max-w-2xl space-y-6">
+                    <!-- Badges superiores: Estado en vivo Ecuador + Calificación 5.0 -->
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div id="live-status-badge"
+                             class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-semibold text-white shadow-lg">
+                            <span id="live-status-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            <span id="live-status-text">Verificando horario en Machala...</span>
+                        </div>
+                        <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-goldNissi/20 backdrop-blur-md border border-goldNissi/45 text-xs font-bold text-goldNissi">
+                            <span>★★★★★</span>
+                            <span class="text-white">5.0 · Machala, El Oro</span>
+                        </div>
+                    </div>
+
+                    <!-- Titular principal impactante -->
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.06] tracking-tight drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)]">
+                        Tu mirada en manos <span class="text-goldNissi">expertas</span> en el corazón de Machala.
+                    </h1>
+
+                    <!-- Subtítulo breve -->
+                    <p class="text-base sm:text-lg text-white/85 leading-relaxed max-w-xl drop-shadow-[0_2px_10px_rgba(0,0,0,0.4)]">
+                        En <strong class="text-white font-bold">Óptica Nissi S&amp;S</strong> te ofrecemos diagnóstico visual computarizado, lunas de alta precisión y la colección más variada de armazones para toda la familia.
+                    </p>
+
+                    <!-- Dos botones CTA -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+                        <a href="https://wa.me/593939327169?text=Hola%20%C3%93ptica%20Nissi%20S%26S%2C%20quiero%20agendar%20un%20examen%20visual%20o%20cotizar%20lentes%20en%20Machala."
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-whatsapp hover:bg-whatsappDark text-white font-bold text-sm sm:text-base shadow-xl shadow-black/30 transition-all hover:-translate-y-0.5">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.828 14.078c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.109-1.344-5.141-4.5-5.297-4.703-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.313.625-.391.828-.391.203 0 .406.016.594.016.188 0 .438-.078.688.531.25.609.859 2.109.938 2.266.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.531-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.078.188-.203.797-.922 1.016-1.234.219-.313.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z"/>
+                            </svg>
+                            Agendar examen por WhatsApp
+                        </a>
+                        <a href="#servicios"
+                           class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-white/12 backdrop-blur-md border border-white/30 text-white font-semibold text-sm sm:text-base hover:bg-white hover:text-navy transition-all">
+                            Explorar servicios
+                            <span aria-hidden="true">↓</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barra inferior glassmorphism con 3 diferenciadores rápidos + indicador de scroll -->
+            <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-4xl">
+                    <div class="flex items-center gap-3 rounded-2xl bg-[#071525]/60 backdrop-blur-md border border-white/15 px-4 py-3 text-white">
+                        <span class="w-9 h-9 rounded-xl bg-skyIris/20 border border-skyIris/40 text-skyIris flex items-center justify-center shrink-0">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <p class="text-xs sm:text-sm font-bold leading-tight">Examen visual computarizado</p>
+                            <p class="text-[11px] text-white/70">Diagnóstico preciso 20/20</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 rounded-2xl bg-[#071525]/60 backdrop-blur-md border border-white/15 px-4 py-3 text-white">
+                        <span class="w-9 h-9 rounded-xl bg-goldNissi/20 border border-goldNissi/40 text-goldNissi flex items-center justify-center shrink-0">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="6.5" cy="13.5" r="3.5"/>
+                                <circle cx="17.5" cy="13.5" r="3.5"/>
+                                <path d="M10 13.5h4"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <p class="text-xs sm:text-sm font-bold leading-tight">Armazones y lentes a medida</p>
+                            <p class="text-[11px] text-white/70">Blue-Cut, progresivos y sol</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 rounded-2xl bg-[#071525]/60 backdrop-blur-md border border-white/15 px-4 py-3 text-white">
+                        <span class="w-9 h-9 rounded-xl bg-mintIris/20 border border-mintIris/40 text-mintIris flex items-center justify-center shrink-0">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <p class="text-xs sm:text-sm font-bold leading-tight">Ubicación céntrica en Machala</p>
+                            <p class="text-[11px] text-white/70">Av. Rocafuerte entre Tarqui y Colón</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Indicador sutil de desplazamiento hacia abajo -->
+                <div class="mt-5 flex justify-center">
+                    <a href="#simulador" aria-label="Desplazar hacia el simulador óptico"
+                       class="inline-flex flex-col items-center gap-1 text-[11px] font-semibold tracking-widest uppercase text-white/70 hover:text-goldNissi transition-colors">
+                        <span>Descubrir más</span>
+                        <svg class="w-4 h-4 animate-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path d="M6 9l6 6 6-6"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             3.5. SECCIÓN DEDICADA: SIMULADOR ÓPTICO INTERACTIVO
+             ========================================================= -->
+        <section id="simulador" class="py-16 sm:py-20 bg-iceBg optical-grid border-b border-navy/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-5 space-y-4">
+                        <span class="text-xs font-bold tracking-[0.24em] uppercase text-cobalt">Tecnología Visual</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navy leading-tight">
+                            Experimenta la diferencia del enfoque HD y el filtro Blue-Cut
+                        </h2>
+                        <p class="text-sm sm:text-base text-navy/75 leading-relaxed">
+                            Desliza el control para comprobar cómo una graduación exacta elimina el esfuerzo ocular y activa el filtro Blue-Cut para proteger tus ojos frente a pantallas digitales.
+                        </p>
+                        <div class="pt-2">
+                            <a href="https://wa.me/593939327169?text=Hola%20%C3%93ptica%20Nissi%20S%26S%2C%20prob%C3%A9%20el%20simulador%20y%20quiero%20agendar%20mi%20examen%20visual."
+                               target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-cobalt hover:bg-navy text-white text-sm font-bold transition-colors">
+                                Solicitar mi evaluación visual →
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <div class="relative rounded-3xl bg-gradient-to-br from-navy via-cobaltDark to-cobalt text-white p-5 sm:p-7 shadow-2xl shadow-navy/20 border border-skyIris/25 overflow-hidden">
+                            <!-- Cabecera del visor -->
+                            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/15">
+                                <div>
+                                    <span class="text-[10px] font-bold tracking-[0.22em] uppercase text-skyIris">Simulador Óptico Interactivo</span>
+                                    <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Enfoque HD &amp; Filtro Blue-Cut</h3>
+                                </div>
+                                <button id="bluecut-toggle" type="button" aria-pressed="true"
+                                        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-goldNissi/20 border border-goldNissi/60 text-xs font-bold text-goldNissi hover:bg-goldNissi/30 transition-colors">
+                                    <span id="bluecut-dot" class="w-2 h-2 rounded-full bg-goldNissi"></span>
+                                    <span id="bluecut-label">Filtro Blue-Cut: ACTIVO</span>
+                                </button>
+                            </div>
+
+                            <!-- Pantalla de prueba visual (Carta Snellen + Lente) -->
+                            <div class="relative mt-5 rounded-2xl bg-[#071A38] border border-skyIris/20 p-6 sm:p-8 overflow-hidden">
+                                <!-- Capa de tinte cálido Blue-Cut -->
+                                <div id="bluecut-tint" class="pointer-events-none absolute inset-0 bg-amber-300/10 transition-opacity duration-300"></div>
+
+                                <!-- Carta optométrica que responde al slider de enfoque -->
+                                <div id="snellen-chart" class="relative z-10 text-center select-none transition-all duration-150" style="filter: blur(0px);">
+                                    <p class="text-[10px] tracking-[0.35em] uppercase text-skyIris/80 mb-2">Prueba de Nitidez · 20/20</p>
+                                    <div class="font-display font-extrabold text-4xl sm:text-5xl tracking-[0.28em] text-white">E</div>
+                                    <div class="font-display font-bold text-2xl sm:text-3xl tracking-[0.32em] text-mintIris mt-1">F P</div>
+                                    <div class="font-sans font-bold text-lg sm:text-xl tracking-[0.38em] text-white/90 mt-1">T O Z</div>
+                                    <div class="font-sans font-semibold text-sm tracking-[0.42em] text-skyIris/90 mt-1.5">L P E D</div>
+                                    <div class="font-display font-bold text-xs tracking-[0.4em] text-goldNissi mt-1.5">NISSI S&amp;S · HD</div>
+                                </div>
+
+                                <!-- Aro óptico decorativo central -->
+                                <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+                                    <div class="w-40 h-40 sm:w-44 sm:h-44 rounded-full border border-skyIris/35 shadow-[inset_0_0_25px_rgba(86,183,232,0.12)]"></div>
+                                </div>
+                            </div>
+
+                            <!-- Control deslizante de enfoque -->
+                            <div class="mt-5 space-y-2">
+                                <div class="flex items-center justify-between text-xs text-white/85">
+                                    <span>Ajusta el enfoque de tus lunas:</span>
+                                    <span id="focus-status" class="font-bold text-goldNissi">Visión 20/20 · Nítida</span>
+                                </div>
+                                <input id="focus-slider" type="range" min="0" max="100" value="100"
+                                       aria-label="Control deslizante de enfoque óptico"
+                                       class="w-full optical-range">
+                                <div class="flex justify-between text-[11px] text-white/55">
+                                    <span>Sin corrección</span>
+                                    <span>Enfoque Óptica Nissi S&amp;S</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             4. CATÁLOGO FILTRABLE DE 6 SERVICIOS
+             ========================================================= -->
+        <section id="servicios" class="py-20 bg-white border-y border-navy/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div class="max-w-2xl">
+                        <span class="text-xs font-bold tracking-[0.24em] uppercase text-cobalt">Catálogo &amp; Especialidades</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navy mt-2">
+                            Soluciones visuales con precisión y estilo
+                        </h2>
+                        <p class="text-navy/70 mt-3 text-sm sm:text-base">
+                            Filtra por categoría y consulta directamente por WhatsApp para recibir asesoría personalizada y cotización al instante en Óptica Nissi S&amp;S.
+                        </p>
+                    </div>
+
+                    <!-- Botones de filtro -->
+                    <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar servicios de Óptica Nissi S&S">
+                        <button type="button" data-filter="todos" class="filter-btn active px-4 py-2 rounded-full border border-navy/15 text-xs sm:text-sm font-semibold transition-all">Todos</button>
+                        <button type="button" data-filter="salud" class="filter-btn px-4 py-2 rounded-full border border-navy/15 text-xs sm:text-sm font-semibold text-navy/80 hover:border-cobalt transition-all">Salud Visual</button>
+                        <button type="button" data-filter="lentes" class="filter-btn px-4 py-2 rounded-full border border-navy/15 text-xs sm:text-sm font-semibold text-navy/80 hover:border-cobalt transition-all">Lentes &amp; Cristales</button>
+                        <button type="button" data-filter="armazones" class="filter-btn px-4 py-2 rounded-full border border-navy/15 text-xs sm:text-sm font-semibold text-navy/80 hover:border-cobalt transition-all">Armazones &amp; Sol</button>
+                    </div>
+                </div>
+
+                <!-- Grid de 6 servicios solicitados -->
+                <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- 1. Examen Visual Computarizado -->
+                    <article data-category="salud" class="service-card reveal flex flex-col justify-between rounded-3xl bg-iceBg border border-cobalt/15 p-7 hover:border-cobalt hover:shadow-xl hover:shadow-cobalt/10 transition-all">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-cobalt text-white flex items-center justify-center mb-5 shadow-md shadow-cobalt/20">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </div>
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-mintDeep">Salud Visual</span>
+                            <h3 class="font-display text-2xl font-bold text-navy mt-1">Examen Visual Computarizado</h3>
+                            <p class="text-sm text-navy/70 mt-2.5 leading-relaxed">
+                                Evaluación optométrica precisa para detectar miopía, astigmatismo, hipermetropía y presbicia con diagnóstico claro y confiable.
+                            </p>
+                        </div>
+                        <a href="https://wa.me/593939327169?text=Hola%20%C3%93ptica%20Nissi%20S%26S%2C%20quisiera%20agendar%20un%20Examen%20Visual%20Computarizado."
+                           target="_blank" rel="noopener noreferrer"
+                           class="mt-6 inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-white border border-cobalt/20 text-sm font-bold text-cobalt hover:bg-cobalt hover:text-white transition-colors">
+                            Consultar por WhatsApp →
+                        </a>
+                    </article>
+
+                    <!-- 2. Lentes Blue-Cut -->
+                    <article data-category="lentes" class="service-card reveal flex flex-col justify-between rounded-3xl bg-iceBg border border-cobalt/15 p-7 hover:border-cobalt hover:shadow-xl hover:shadow-cobalt/10 transition-all">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-cobalt text-white flex items-center justify-center mb-5 shadow-md shadow-cobalt/20">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                                    <rect x="2" y="4" width="20" height="14" rx="2"/>
+                                    <path d="M8 21h8M12 18v3"/>
+                                </svg>
+                            </div>
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-cobalt">Lentes &amp; Cristales</span>
+                            <h3 class="font-display text-2xl font-bold text-navy mt-1">Lentes Blue-Cut</h3>
+                            <p class="text-sm text-navy/70 mt-2.5 leading-relaxed">
+                                Protección avanzada contra la luz azul nociva de pantallas de computadora y celular, reduciendo fatiga visual y resequedad.
+                            </p>
+                        </div>
+                        <a href="https://wa.me/593939327169?text=Hola%20%C3%93ptica%20Nissi%20S%26S%2C%20me%20interesa%20cotizar%20Lentes%20Blue-Cut."
+                           target="_blank" rel="noopener noreferrer"
+                           class="mt-6 inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-white border border-cobalt/20 text-sm font-bold text-cobalt hover:bg-cobalt hover:text-white transition-colors">
+                            Consultar por WhatsApp →
+                        </a>
+                    </article>
+
+                    <!-- 3. Armazones de Moda y Titanio -->
+                    <article data-category="armazones" class="service-card reveal flex flex-col justify-between rounded-3xl bg-iceBg border border-cobalt/15 p-7 hover:border-cobalt hover:shadow-xl hover:shadow-cobalt/10 transition-all">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-cobalt text-white flex items-center justify-center mb-5 shadow-md shadow-cobalt/20">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                                    <circle cx="6.5" cy="13.5" r="3.5"/>
+                                    <circle cx="17.5" cy="13.5" r="3.5"/>
+                                    <path d="M10 13.5h4M3 13.5L4.5 7M21 13.5L19.5 7"/>
+                                </svg>
+                            </div>
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-goldDark">Armazones &amp; Sol</span>
+                            <h3 class="font-display text-2xl font-bold text-navy mt-1">Armazones de Moda y Titanio</h3>
+                            <p class="text-sm text-navy/70 mt-2.5 leading-relaxed">
+                                Diseños actuales en titanio ultraligero, acetato italiano y TR90 flexible, seleccionados para durar y realzar tu rostro.
+                            </p>
+                        </div>
+                        <a href="https://wa.me/593939327169?text=Hola%20%C3%93ptica%20Nissi%20S%26S%2C%20quiero%20ver%20opciones%20de%20Armazones%20de%20Moda%20y%20Titanio."
+                           target="_blank" rel="noopener noreferrer"
+                           class="mt-6 inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-white border border-cobalt/20 text-sm font-bold text-cobalt hover:bg-cobalt hover:text-white transition-colors">
+                            Consultar por WhatsApp →
+                        </a>
+                    </article>
+
+                    <!-- 4. Lentes Progresivos y Bifocales -->
+                    <article data-category="lentes" class="service-card reveal flex flex-col justify-between rounded-3xl bg-iceBg border border-cobalt/15 p-7 hover:border-cobalt hover:shadow-xl hover:shadow-cobalt/10 transition-all">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-cobalt text-white flex items-center justify-center mb-5 shadow-md shadow-cobalt/20">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path d="M3.6 9h16.8M3.6 15h16.8"/>
+                                </svg>
+                            </div>
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-cobalt">Lentes &amp; Cristales</span>
+                            <h3 class="font-display text-2xl font-bold text-navy mt-1">Lentes Progresivos y Bifocales</h3>
+                            <p class="text-sm text-navy/70 mt-2.5 leading-relaxed">
+                                Visión continua de lejos, distancia intermedia y lectura en un solo par de lentes, con adaptación cómoda y natural.
+                            </p>
+                        </div>
+                        <a href="https://wa.me/593939327169?text=Hola%20%C3%93ptica%20Nissi%20S%26S%2C%20necesito%20informaci%C3%B3n%20sobre%20Lentes%20Progresivos%20y%20Bifocales."
+                           target="_blank" rel="noopener noreferrer"
+                           class="mt-6 inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-white border border-cobalt/20 text-sm font-bold text-cobalt hover:bg-cobalt hover:text-white transition-colors">
+                            Consultar por WhatsApp →
+                        </a>
+                    </article>
+
+                    <!-- 5. Lentes de Contacto -->
+                    <article data-category="salud" class="service-card reveal flex flex-col justify-between rounded-3xl bg-iceBg border border-cobalt/15 p-7 hover:border-cobalt hover:shadow-xl hover:shadow-cobalt/10 transition-all">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-cobalt text-white flex items-center justify-center mb-5 shadow-md shadow-cobalt/20">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                                    <path d="M12 22c4.97 0 9-4.03 9-9 0-4.97-9-11-9-11S3 8.03 3 13c0 4.97 4.03 9 9 9Z"/>
+                                    <circle cx="12" cy="13" r="3"/>
+                                </svg>
+                            </div>
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-mintDeep">Salud Visual</span>
+                            <h3 class="font-display text-2xl font-bold text-navy mt-1">Lentes de Contacto</h3>
+                            <p class="text-sm text-navy/70 mt-2.5 leading-relaxed">
+                                Lentes blandos de uso diario, mensual o cosméticos con asesoría completa de adaptación, higiene y soluciones.
+                            </p>
+                        </div>
+                        <a href="https://wa.me/593939327169?text=Hola%20%C3%93ptica%20Nissi%20S%26S%2C%20deseo%20informaci%C3%B3n%20sobre%20Lentes%20de%20Contacto."
+                           target="_blank" rel="noopener noreferrer"
+                           class="mt-6 inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-white border border-cobalt/20 text-sm font-bold text-cobalt hover:bg-cobalt hover:text-white transition-colors">
+                            Consultar por WhatsApp →
+                        </a>
+                    </article>
+
+                    <!-- 6. Lentes Solares con Medida -->
+                    <article data-category="armazones" class="service-card reveal flex flex-col justify-between rounded-3xl bg-iceBg border border-cobalt/15 p-7 hover:border-cobalt hover:shadow-xl hover:shadow-cobalt/10 transition-all">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-cobalt text-white flex items-center justify-center mb-5 shadow-md shadow-cobalt/20">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                                    <circle cx="12" cy="12" r="4"/>
+                                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                                </svg>
+                            </div>
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-goldDark">Armazones &amp; Sol</span>
+                            <h3 class="font-display text-2xl font-bold text-navy mt-1">Lentes Solares con Medida</h3>
+                            <p class="text-sm text-navy/70 mt-2.5 leading-relaxed">
+                                Protección solar UV400 y polarizados graduados a tu fórmula exacta, ideales para conducir y disfrutar el sol de Machala.
+                            </p>
+                        </div>
+                        <a href="https://wa.me/593939327169?text=Hola%20%C3%93ptica%20Nissi%20S%26S%2C%20quisiera%20cotizar%20Lentes%20Solares%20con%20Medida."
+                           target="_blank" rel="noopener noreferrer"
+                           class="mt-6 inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-white border border-cobalt/20 text-sm font-bold text-cobalt hover:bg-cobalt hover:text-white transition-colors">
+                            Consultar por WhatsApp →
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             5. POR QUÉ ELEGIR ÓPTICA NISSI S&S (4 PILARES)
+             ========================================================= -->
+        <section class="py-20 bg-iceBg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-bold tracking-[0.24em] uppercase text-cobalt">Nuestro Compromiso</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navy mt-2">
+                        ¿Por qué elegir Óptica Nissi S&amp;S?
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="reveal rounded-3xl bg-white border border-cobalt/10 p-6 shadow-sm">
+                        <span class="font-display text-3xl font-extrabold text-skyIris">01</span>
+                        <h3 class="font-display text-xl font-bold text-navy mt-3">Precisión optométrica</h3>
+                        <p class="text-sm text-navy/70 mt-2 leading-relaxed">Medición exacta y evaluación cuidadosa para que tus lentes brinden descanso real desde el primer día.</p>
+                    </div>
+                    <div class="reveal rounded-3xl bg-white border border-cobalt/10 p-6 shadow-sm">
+                        <span class="font-display text-3xl font-extrabold text-mintDeep">02</span>
+                        <h3 class="font-display text-xl font-bold text-navy mt-3">Asesoría de imagen</h3>
+                        <p class="text-sm text-navy/70 mt-2 leading-relaxed">Te ayudamos a elegir el armazón que armoniza con la forma de tu rostro y tu estilo diario.</p>
+                    </div>
+                    <div class="reveal rounded-3xl bg-white border border-cobalt/10 p-6 shadow-sm">
+                        <span class="font-display text-3xl font-extrabold text-goldNissi">03</span>
+                        <h3 class="font-display text-xl font-bold text-navy mt-3">Cristales certificados</h3>
+                        <p class="text-sm text-navy/70 mt-2 leading-relaxed">Protección UV400, antirreflejo de alta transparencia y filtros Blue-Cut garantizados.</p>
+                    </div>
+                    <div class="reveal rounded-3xl bg-white border border-cobalt/10 p-6 shadow-sm">
+                        <span class="font-display text-3xl font-extrabold text-cobalt">04</span>
+                        <h3 class="font-display text-xl font-bold text-navy mt-3">Ubicación céntrica</h3>
+                        <p class="text-sm text-navy/70 mt-2 leading-relaxed">Fácil acceso en el centro de Machala, en la Av. Rocafuerte entre Tarqui y Colón.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             6. FORMULARIO INTERACTIVO: AGENDA O COTIZA EN 1 CLIC
+             ========================================================= -->
+        <section id="agendar" class="py-20 bg-gradient-to-br from-navy via-cobaltDark to-cobalt text-white relative overflow-hidden">
+            <div class="pointer-events-none absolute -top-20 right-0 w-96 h-96 rounded-full bg-skyIris/15 blur-3xl"></div>
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-5 space-y-4">
+                        <span class="text-xs font-bold tracking-[0.24em] uppercase text-goldNissi">Atención Rápida</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-extrabold leading-tight">
+                            Agenda tu examen o cotiza en 1 clic por WhatsApp
+                        </h2>
+                        <p class="text-sm sm:text-base text-white/80 leading-relaxed">
+                            Completa tus datos y se abrirá un mensaje listo en nuestro WhatsApp oficial para confirmar tu horario o enviarte precios al instante.
+                        </p>
+                        <div class="pt-2 space-y-2 text-xs sm:text-sm text-mintIris">
+                            <p class="flex items-center gap-2"><span class="text-goldNissi font-bold">✓</span> Respuesta directa en horario de atención</p>
+                            <p class="flex items-center gap-2"><span class="text-goldNissi font-bold">✓</span> Sin esperas innecesarias en local</p>
+                            <p class="flex items-center gap-2"><span class="text-goldNissi font-bold">✓</span> Cotización transparente según tu receta</p>
+                        </div>
+                    </div>
+
+                    <form id="whatsapp-booking-form" class="lg:col-span-7 rounded-3xl bg-white text-navy p-6 sm:p-8 shadow-2xl space-y-4">
+                        <div>
+                            <label for="client-name" class="block text-xs font-bold uppercase tracking-wider text-navy/75 mb-1.5">Tu nombre</label>
+                            <input id="client-name" type="text" required placeholder="Ej. María Fernanda López"
+                                   class="w-full px-4 py-3 rounded-xl border border-navy/15 bg-iceBg text-sm focus:outline-none focus:border-cobalt">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="client-service" class="block text-xs font-bold uppercase tracking-wider text-navy/75 mb-1.5">Servicio de interés</label>
+                                <select id="client-service"
+                                        class="w-full px-4 py-3 rounded-xl border border-navy/15 bg-iceBg text-sm focus:outline-none focus:border-cobalt">
+                                    <option value="Examen Visual Computarizado">Examen Visual Computarizado</option>
+                                    <option value="Lentes Blue-Cut">Lentes Blue-Cut</option>
+                                    <option value="Armazones de Moda y Titanio">Armazones de Moda y Titanio</option>
+                                    <option value="Lentes Progresivos y Bifocales">Lentes Progresivos y Bifocales</option>
+                                    <option value="Lentes de Contacto">Lentes de Contacto</option>
+                                    <option value="Lentes Solares con Medida">Lentes Solares con Medida</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="client-prescription" class="block text-xs font-bold uppercase tracking-wider text-navy/75 mb-1.5">¿Ya tienes receta médica?</label>
+                                <select id="client-prescription"
+                                        class="w-full px-4 py-3 rounded-xl border border-navy/15 bg-iceBg text-sm focus:outline-none focus:border-cobalt">
+                                    <option value="Necesito examen visual">Necesito examen visual</option>
+                                    <option value="Sí, ya tengo receta médica">Sí, ya tengo receta médica</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="client-note" class="block text-xs font-bold uppercase tracking-wider text-navy/75 mb-1.5">Comentario opcional</label>
+                            <textarea id="client-note" rows="3" placeholder="Cuéntanos si prefieres horario de mañana/tarde o algún estilo de armazón..."
+                                      class="w-full px-4 py-3 rounded-xl border border-navy/15 bg-iceBg text-sm focus:outline-none focus:border-cobalt resize-none"></textarea>
+                        </div>
+
+                        <button type="submit"
+                                class="w-full py-4 px-6 rounded-xl bg-whatsapp hover:bg-whatsappDark text-white font-bold text-sm sm:text-base shadow-lg shadow-whatsapp/25 transition-all flex items-center justify-center gap-2.5">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.828 14.078c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.109-1.344-5.141-4.5-5.297-4.703-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.313.625-.391.828-.391.203 0 .406.016.594.016.188 0 .438-.078.688.531.25.609.859 2.109.938 2.266.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.531-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.078.188-.203.797-.922 1.016-1.234.219-.313.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z"/>
+                            </svg>
+                            Enviar solicitud por WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             7. UBICACIÓN REAL EN MACHALA Y HORARIOS EN VIVO
+             ========================================================= -->
+        <section id="ubicacion" class="py-20 bg-iceBg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-bold tracking-[0.24em] uppercase text-cobalt">Visítanos en Machala</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navy mt-2">
+                        Ubicación céntrica y horarios de atención
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                    <!-- Tarjeta de información y horarios -->
+                    <div class="reveal lg:col-span-5 rounded-3xl bg-white border border-cobalt/15 p-7 sm:p-8 shadow-sm flex flex-col justify-between space-y-6">
+                        <div class="space-y-5">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-cobalt">Dirección</span>
+                                <p id="nissi-address" class="text-base sm:text-lg font-bold text-navy mt-1">
+                                    Avenida Rocafuerte entre Tarqui y Colón, 070101 Machala, El Oro, Ecuador
+                                </p>
+                                <button id="copy-address-btn" type="button"
+                                        class="mt-2.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-mintIris/60 text-navy text-xs font-bold hover:bg-skyIris/30 transition-colors">
+                                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="9" y="9" width="13" height="13" rx="2"/>
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                                    </svg>
+                                    <span id="copy-address-text">Copiar dirección</span>
+                                </button>
+                            </div>
+
+                            <div class="pt-4 border-t border-navy/10">
+                                <span class="text-xs font-bold uppercase tracking-wider text-cobalt">Teléfono / WhatsApp</span>
+                                <a href="tel:+593939327169" class="block text-lg font-bold text-navy hover:text-cobalt mt-1 transition-colors">
+                                    093 932 7169 <span class="text-sm font-normal text-navy/60">(+593 93 932 7169)</span>
+                                </a>
+                            </div>
+
+                            <div class="pt-4 border-t border-navy/10">
+                                <span class="text-xs font-bold uppercase tracking-wider text-cobalt">Horarios (Hora Ecuador)</span>
+                                <ul id="schedule-list" class="mt-3 space-y-1.5 text-sm">
+                                    <li data-day="1" class="flex justify-between px-3 py-1.5 rounded-lg"><span>Lunes</span><span class="font-semibold">09:00 – 18:00</span></li>
+                                    <li data-day="2" class="flex justify-between px-3 py-1.5 rounded-lg"><span>Martes</span><span class="font-semibold">09:00 – 18:00</span></li>
+                                    <li data-day="3" class="flex justify-between px-3 py-1.5 rounded-lg"><span>Miércoles</span><span class="font-semibold">09:00 – 18:00</span></li>
+                                    <li data-day="4" class="flex justify-between px-3 py-1.5 rounded-lg"><span>Jueves</span><span class="font-semibold">09:00 – 18:00</span></li>
+                                    <li data-day="5" class="flex justify-between px-3 py-1.5 rounded-lg"><span>Viernes</span><span class="font-semibold">09:00 – 18:00</span></li>
+                                    <li data-day="6" class="flex justify-between px-3 py-1.5 rounded-lg"><span>Sábado</span><span class="font-semibold">09:00 – 18:00</span></li>
+                                    <li data-day="0" class="flex justify-between px-3 py-1.5 rounded-lg text-navy/50"><span>Domingo</span><span class="font-semibold">Cerrado</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mapa vectorial estilizado del centro de Machala -->
+                    <div class="reveal lg:col-span-7 rounded-3xl bg-navy text-white p-6 sm:p-8 shadow-xl flex flex-col justify-between overflow-hidden relative">
+                        <div class="flex items-center justify-between gap-4 mb-4">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-skyIris">Centro de Machala</span>
+                                <h3 class="font-display text-2xl font-bold text-white">Referencia de calles</h3>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-white/10 text-xs text-mintIris font-semibold">El Oro, Ecuador</span>
+                        </div>
+
+                        <!-- Mapa SVG estilizado -->
+                        <div class="relative rounded-2xl bg-[#071A38] border border-skyIris/20 overflow-hidden my-2">
+                            <svg class="w-full h-64 sm:h-72" viewBox="0 0 600 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa estilizado de Óptica Nissi S&S en Av. Rocafuerte entre Tarqui y Colón, Machala">
+                                <!-- Manzanas -->
+                                <rect x="40" y="25" width="130" height="80" rx="8" fill="#102C59"/>
+                                <rect x="210" y="25" width="180" height="80" rx="8" fill="#102C59"/>
+                                <rect x="430" y="25" width="130" height="80" rx="8" fill="#102C59"/>
+                                <rect x="40" y="165" width="130" height="100" rx="8" fill="#102C59"/>
+                                <rect x="210" y="165" width="180" height="100" rx="8" fill="#153B75" stroke="#56B7E8" stroke-opacity="0.45"/>
+                                <rect x="430" y="165" width="130" height="100" rx="8" fill="#102C59"/>
+
+                                <!-- Av. Rocafuerte (Horizontal principal) -->
+                                <rect x="0" y="122" width="600" height="28" fill="#06142B"/>
+                                <line x1="0" y1="136" x2="600" y2="136" stroke="#F5BA1E" stroke-opacity="0.55" stroke-dasharray="10 8" stroke-width="1.5"/>
+                                <text x="300" y="140" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" letter-spacing="2">AV. ROCAFUERTE</text>
+
+                                <!-- Calle Tarqui -->
+                                <rect x="180" y="0" width="22" height="300" fill="#06142B"/>
+                                <text x="191" y="75" text-anchor="middle" fill="#BCEAD9" fill-opacity="0.85" font-size="10" font-weight="700" transform="rotate(-90 191 75)" letter-spacing="1.5">TARQUI</text>
+
+                                <!-- Calle Colón -->
+                                <rect x="398" y="0" width="22" height="300" fill="#06142B"/>
+                                <text x="409" y="75" text-anchor="middle" fill="#BCEAD9" fill-opacity="0.85" font-size="10" font-weight="700" transform="rotate(-90 409 75)" letter-spacing="1.5">COLÓN</text>
+
+                                <!-- Pin Óptica Nissi S&S -->
+                                <g transform="translate(300, 172)">
+                                    <circle cx="0" cy="0" r="24" fill="#F5BA1E" fill-opacity="0.25"/>
+                                    <circle cx="0" cy="0" r="12" fill="#F5BA1E"/>
+                                    <circle cx="0" cy="0" r="4.5" fill="#0B2244"/>
+                                    <rect x="-74" y="20" width="148" height="28" rx="14" fill="#0B2244" stroke="#F5BA1E" stroke-width="1.4"/>
+                                    <text x="0" y="38" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" letter-spacing="1">ÓPTICA NISSI S&amp;S</text>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Botones Google Maps y Waze -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+                            <a href="https://www.google.com/maps/search/?api=1&query=Optica+Nissi+Avenida+Rocafuerte+Machala+Ecuador"
+                               target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-goldNissi hover:bg-yellow-400 text-navy font-extrabold text-sm transition-colors">
+                                Abrir en Google Maps ↗
+                            </a>
+                            <a href="https://waze.com/ul?q=Optica%20Nissi%20Avenida%20Rocafuerte%20Machala%20Ecuador&navigate=yes"
+                               target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition-colors">
+                                Ir con Waze ↗
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             8. BANNER FINAL DE ALTO CONTRASTE
+             ========================================================= -->
+        <section class="py-16 bg-white border-t border-navy/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal rounded-3xl bg-gradient-to-br from-navy via-cobaltDark to-cobalt p-8 sm:p-12 text-center text-white shadow-2xl relative overflow-hidden">
+                    <div class="pointer-events-none absolute -bottom-16 -left-16 w-64 h-64 rounded-full bg-skyIris/20 blur-3xl"></div>
+                    <span class="text-xs font-bold tracking-[0.26em] uppercase text-goldNissi">Tu visión merece precisión</span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-extrabold mt-3 max-w-2xl mx-auto leading-tight">
+                        ¿Listo para ver con total claridad hoy mismo?
+                    </h2>
+                    <p class="text-white/80 mt-4 max-w-xl mx-auto text-sm sm:text-base">
+                        Escríbenos por WhatsApp y reserva tu examen visual o solicita el catálogo de armazones disponibles en Óptica Nissi S&amp;S, Machala.
+                    </p>
+                    <div class="mt-8">
+                        <a href="https://wa.me/593939327169?text=Hola%20%C3%93ptica%20Nissi%20S%26S%2C%20quiero%20agendar%20mi%20cita%20hoy%20mismo."
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl bg-whatsapp hover:bg-whatsappDark text-white font-bold text-sm sm:text-base shadow-xl shadow-black/20 transition-all hover:-translate-y-0.5">
+                            Escribir ahora por WhatsApp →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         9. FOOTER CON LOGO OFICIAL EN SVG
+         ========================================================= -->
+    <footer class="bg-navy text-white/80 border-t border-white/10 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-white/10">
+                <!-- Logo oficial en SVG -->
+                <div class="flex items-center">
+                    <svg class="h-12 w-auto" viewBox="0 0 445 148" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Óptica Nissi S&S">
+                        <defs>
+                            <clipPath id="footerIrisClip">
+                                <circle cx="94" cy="74" r="36"/>
+                            </clipPath>
+                        </defs>
+                        <path d="M12 43 C42 25, 84 21, 121 28 L117 34 C84 30, 51 35, 42 56 C35 73, 45 107, 72 128 L66 133 C37 113, 24 83, 28 63 C22 55, 16 51, 12 49 Z" fill="#1E3346" stroke="#56B7E8" stroke-opacity="0.45" stroke-width="1.2"/>
+                        <circle cx="94" cy="74" r="43" fill="#FFFFFF" stroke="#132232" stroke-width="2.2"/>
+                        <g clip-path="url(#footerIrisClip)">
+                            <polygon points="48,26 116,26 72,122 48,122" fill="#56B7E8"/>
+                            <polygon points="116,26 142,26 142,122 72,122" fill="#BCEAD9"/>
+                            <g stroke="#1B79A8" stroke-width="2.2" stroke-linecap="round">
+                                <line x1="94" y1="74" x2="104" y2="40"/>
+                                <line x1="94" y1="74" x2="88" y2="39"/>
+                                <line x1="94" y1="74" x2="71" y2="46"/>
+                                <line x1="94" y1="74" x2="61" y2="60"/>
+                                <line x1="94" y1="74" x2="59" y2="77"/>
+                                <line x1="94" y1="74" x2="65" y2="95"/>
+                            </g>
+                            <g stroke="#5CA694" stroke-width="2.2" stroke-linecap="round">
+                                <line x1="94" y1="74" x2="119" y2="49"/>
+                                <line x1="94" y1="74" x2="129" y2="65"/>
+                                <line x1="94" y1="74" x2="127" y2="85"/>
+                                <line x1="94" y1="74" x2="116" y2="100"/>
+                                <line x1="94" y1="74" x2="101" y2="108"/>
+                                <line x1="94" y1="74" x2="84" y2="107"/>
+                            </g>
+                        </g>
+                        <circle cx="94" cy="74" r="18.5" fill="#1B242C"/>
+                        <circle cx="102.5" cy="65.5" r="5" fill="#FFFFFF"/>
+                        <text x="154" y="68" font-family="'Outfit', sans-serif" font-weight="800" font-size="37" letter-spacing="2" fill="#FFFFFF" stroke="#132232" stroke-width="5" paint-order="stroke fill" stroke-linejoin="round">ÓPTICA</text>
+                        <text x="152" y="117" font-family="'Outfit', sans-serif" font-weight="900" font-size="47" letter-spacing="1.2" fill="#F5BA1E" stroke="#132232" stroke-width="5.5" paint-order="stroke fill" stroke-linejoin="round">NISSI S&amp;S</text>
+                    </svg>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-5 text-sm font-medium">
+                    <a href="#inicio" class="hover:text-goldNissi transition-colors">Inicio</a>
+                    <a href="#servicios" class="hover:text-goldNissi transition-colors">Servicios</a>
+                    <a href="#agendar" class="hover:text-goldNissi transition-colors">Agendar</a>
+                    <a href="#ubicacion" class="hover:text-goldNissi transition-colors">Ubicación</a>
+                    <button id="replay-intro-footer" type="button" class="text-goldNissi hover:underline font-semibold">
+                        Ver intro
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
+                <p>© <span id="current-year"></span> Óptica Nissi S&amp;S · Av. Rocafuerte entre Tarqui y Colón, Machala, El Oro, Ecuador.</p>
+                <p>WhatsApp oficial: <a href="https://wa.me/593939327169" target="_blank" rel="noopener noreferrer" class="text-goldNissi hover:underline font-semibold">+593 93 932 7169</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         10. BOTÓN FLOTANTE DE WHATSAPP + BURBUJA CERRABLE
+         ========================================================= -->
+    <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+        <!-- Burbuja de atención cerrable -->
+        <div id="wa-bubble" class="wa-bubble-float relative max-w-[265px] rounded-2xl bg-white border border-cobalt/15 p-3.5 pr-8 shadow-xl text-xs text-navy leading-snug">
+            <button id="close-wa-bubble" type="button" aria-label="Cerrar mensaje"
+                    class="absolute top-2 right-2 w-5 h-5 rounded-full text-navy/50 hover:text-navy hover:bg-navy/5 flex items-center justify-center">
+                ×
+            </button>
+            ¿Necesitas examen visual o cotizar tus lentes en <strong class="text-cobalt">Óptica Nissi S&amp;S</strong>? Escríbenos por WhatsApp.
+        </div>
+
+        <!-- Botón circular flotante -->
+        <a href="https://wa.me/593939327169?text=Hola%20%C3%93ptica%20Nissi%20S%26S%2C%20necesito%20informaci%C3%B3n%20sobre%20examen%20visual%20y%20lentes."
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Escribir a Óptica Nissi S&S por WhatsApp"
+           class="wa-pulse-btn w-14 h-14 rounded-full bg-whatsapp hover:bg-whatsappDark text-white flex items-center justify-center shadow-2xl transition-transform hover:scale-105">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.828 14.078c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.109-1.344-5.141-4.5-5.297-4.703-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.313.625-.391.828-.391.203 0 .406.016.594.016.188 0 .438-.078.688.531.25.609.859 2.109.938 2.266.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.531-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.078.188-.203.797-.922 1.016-1.234.219-.313.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z"/>
+            </svg>
+        </a>
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT INTEGRADO: INTRO, HORARIO ECUADOR, SIMULADOR, FILTROS Y WHATSAPP
+         ========================================================= -->
+    <script>
+        (function () {
+            'use strict';
+
+            /* ---------------------------------------------------------
+               1. CONTROL DE INTRO ANIMADA Y NAVBAR TRANSPARENTE AL SCROLL
+               --------------------------------------------------------- */
+            const mainNavbar = document.getElementById('main-navbar');
+            function handleNavbarScroll() {
+                if (!mainNavbar) return;
+                if (window.scrollY > 40) {
+                    mainNavbar.classList.add('nav-scrolled');
+                } else {
+                    mainNavbar.classList.remove('nav-scrolled');
+                }
+            }
+            window.addEventListener('scroll', handleNavbarScroll, { passive: true });
+            handleNavbarScroll();
+
+            const introOverlay = document.getElementById('intro-overlay');
+            const skipIntroBtn = document.getElementById('skip-intro-btn');
+            const replayButtons = [
+                document.getElementById('replay-intro-nav'),
+                document.getElementById('replay-intro-footer')
+            ];
+            let introTimer = null;
+
+            function hideIntro() {
+                if (introTimer) clearTimeout(introTimer);
+                introOverlay.classList.add('intro-hidden');
+            }
+
+            function playIntro() {
+                if (introTimer) clearTimeout(introTimer);
+                introOverlay.classList.remove('intro-hidden');
+                introOverlay.classList.add('intro-reset');
+                void introOverlay.offsetWidth;
+                introOverlay.classList.remove('intro-reset');
+                introTimer = setTimeout(hideIntro, 3100);
+            }
+
+            skipIntroBtn.addEventListener('click', hideIntro);
+            replayButtons.forEach(function (btn) {
+                if (btn) btn.addEventListener('click', playIntro);
+            });
+
+            introTimer = setTimeout(hideIntro, 3100);
+
+            /* ---------------------------------------------------------
+               2. HORARIO EN VIVO (HORA REAL DE ECUADOR: America/Guayaquil)
+               --------------------------------------------------------- */
+            function updateEcuadorStatus() {
+                try {
+                    const now = new Date();
+                    const formatter = new Intl.DateTimeFormat('en-US', {
+                        timeZone: 'America/Guayaquil',
+                        weekday: 'short',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        hour12: false
+                    });
+                    const parts = formatter.formatToParts(now);
+                    const map = {};
+                    parts.forEach(function (p) { map[p.type] = p.value; });
+
+                    const dayNames = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+                    const dayNum = dayNames[map.weekday] !== undefined ? dayNames[map.weekday] : now.getDay();
+                    const hour = parseInt(map.hour, 10);
+                    const minute = parseInt(map.minute, 10);
+                    const totalMinutes = hour * 60 + minute;
+
+                    // Lunes (1) a Sábado (6) de 09:00 (540) a 18:00 (1080)
+                    const isOpen = dayNum >= 1 && dayNum <= 6 && totalMinutes >= 540 && totalMinutes < 1080;
+
+                    const dot = document.getElementById('live-status-dot');
+                    const text = document.getElementById('live-status-text');
+
+                    if (isOpen) {
+                        dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+                        text.textContent = 'Abierto ahora · Hasta las 18:00';
+                    } else {
+                        dot.className = 'w-2 h-2 rounded-full bg-goldNissi';
+                        text.textContent = dayNum === 0
+                            ? 'Cerrado hoy (Domingo) · Abrimos Lunes 09:00'
+                            : 'Cerrado ahora · Horario Lun–Sáb 09:00–18:00';
+                    }
+
+                    const scheduleItems = document.querySelectorAll('#schedule-list li');
+                    scheduleItems.forEach(function (li) {
+                        if (parseInt(li.getAttribute('data-day'), 10) === dayNum) {
+                            li.classList.add('bg-mintIris/40', 'font-bold', 'text-navy');
+                        }
+                    });
+                } catch (err) {
+                    const text = document.getElementById('live-status-text');
+                    if (text) text.textContent = 'Lun–Sáb 09:00 a 18:00 · Machala';
+                }
+            }
+            updateEcuadorStatus();
+
+            /* ---------------------------------------------------------
+               3. SIMULADOR ÓPTICO INTERACTIVO (ENFOQUE HD & BLUE-CUT)
+               --------------------------------------------------------- */
+            const focusSlider = document.getElementById('focus-slider');
+            const snellenChart = document.getElementById('snellen-chart');
+            const focusStatus = document.getElementById('focus-status');
+            const bluecutToggle = document.getElementById('bluecut-toggle');
+            const bluecutTint = document.getElementById('bluecut-tint');
+            const bluecutLabel = document.getElementById('bluecut-label');
+            const bluecutDot = document.getElementById('bluecut-dot');
+
+            let blueCutActive = true;
+
+            if (focusSlider && snellenChart) {
+                focusSlider.addEventListener('input', function () {
+                    const val = parseInt(focusSlider.value, 10);
+                    const blurPx = ((100 - val) / 100) * 5.5;
+                    snellenChart.style.filter = 'blur(' + blurPx.toFixed(2) + 'px)';
+
+                    if (val >= 90) {
+                        focusStatus.textContent = 'Visión 20/20 · Nítida';
+                    } else if (val >= 50) {
+                        focusStatus.textContent = 'Enfoque parcial';
+                    } else {
+                        focusStatus.textContent = 'Visión borrosa · Requiere examen';
+                    }
+                });
+            }
+
+            if (bluecutToggle && bluecutTint) {
+                bluecutToggle.addEventListener('click', function () {
+                    blueCutActive = !blueCutActive;
+                    bluecutToggle.setAttribute('aria-pressed', String(blueCutActive));
+                    bluecutTint.style.opacity = blueCutActive ? '1' : '0';
+                    bluecutLabel.textContent = blueCutActive ? 'Filtro Blue-Cut: ACTIVO' : 'Filtro Blue-Cut: INACTIVO';
+                    bluecutDot.className = blueCutActive
+                        ? 'w-2 h-2 rounded-full bg-goldNissi'
+                        : 'w-2 h-2 rounded-full bg-white/40';
+                });
+            }
+
+            /* ---------------------------------------------------------
+               4. FILTROS DEL CATÁLOGO DE SERVICIOS
+               --------------------------------------------------------- */
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const serviceCards = document.querySelectorAll('.service-card');
+
+            filterBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const filter = btn.getAttribute('data-filter');
+
+                    filterBtns.forEach(function (b) { b.classList.remove('active'); });
+                    btn.classList.add('active');
+
+                    serviceCards.forEach(function (card) {
+                        const cat = card.getAttribute('data-category');
+                        if (filter === 'todos' || cat === filter) {
+                            card.style.display = 'flex';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            /* ---------------------------------------------------------
+               5. FORMULARIO DE AGENDAMIENTO / COTIZACIÓN A WHATSAPP
+               --------------------------------------------------------- */
+            const bookingForm = document.getElementById('whatsapp-booking-form');
+            if (bookingForm) {
+                bookingForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const name = document.getElementById('client-name').value.trim();
+                    const service = document.getElementById('client-service').value;
+                    const prescription = document.getElementById('client-prescription').value;
+                    const note = document.getElementById('client-note').value.trim();
+
+                    let message = 'Hola Óptica Nissi S&S, mi nombre es ' + name + '.\n';
+                    message += '• Servicio de interés: ' + service + '\n';
+                    message += '• Receta médica: ' + prescription;
+                    if (note) {
+                        message += '\n• Comentario: ' + note;
+                    }
+                    message += '\nQuisiera agendar o recibir información en Machala.';
+
+                    const waUrl = 'https://wa.me/593939327169?text=' + encodeURIComponent(message);
+                    window.open(waUrl, '_blank', 'noopener,noreferrer');
+                });
+            }
+
+            /* ---------------------------------------------------------
+               6. COPIAR DIRECCIÓN CON FEEDBACK VISUAL (SIN alert)
+               --------------------------------------------------------- */
+            const copyBtn = document.getElementById('copy-address-btn');
+            const copyText = document.getElementById('copy-address-text');
+            const addressEl = document.getElementById('nissi-address');
+
+            if (copyBtn && addressEl) {
+                copyBtn.addEventListener('click', function () {
+                    const textToCopy = addressEl.textContent.trim();
+                    const tempInput = document.createElement('textarea');
+                    tempInput.value = textToCopy;
+                    tempInput.setAttribute('readonly', '');
+                    tempInput.style.position = 'absolute';
+                    tempInput.style.left = '-9999px';
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    try {
+                        document.execCommand('copy');
+                        copyText.textContent = '¡Dirección copiada!';
+                        setTimeout(function () {
+                            copyText.textContent = 'Copiar dirección';
+                        }, 2200);
+                    } catch (err) {
+                        copyText.textContent = 'Av. Rocafuerte, Machala';
+                    }
+                    document.body.removeChild(tempInput);
+                });
+            }
+
+            /* ---------------------------------------------------------
+               7. BURBUJA CERRABLE DE WHATSAPP + AÑO DINÁMICO + REVEAL SCROLL
+               --------------------------------------------------------- */
+            const closeBubbleBtn = document.getElementById('close-wa-bubble');
+            const waBubble = document.getElementById('wa-bubble');
+            if (closeBubbleBtn && waBubble) {
+                closeBubbleBtn.addEventListener('click', function () {
+                    waBubble.style.display = 'none';
+                });
+            }
+
+            const yearSpan = document.getElementById('current-year');
+            if (yearSpan) yearSpan.textContent = new Date().getFullYear();
+
+            const revealEls = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+                revealEls.forEach(function (el) { observer.observe(el); });
+            } else {
+                revealEls.forEach(function (el) { el.classList.add('visible'); });
+            }
+        })();
+    </script>
+</body>
+</html>
